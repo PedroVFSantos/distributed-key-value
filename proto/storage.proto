@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+service StorageService {
+  
+  rpc Put(DataEntry) returns (Status);
+  rpc Get(Key) returns (DataEntry);
+
+
+  rpc Replicate(DataEntry) returns (Status);
+  rpc RequestVote(ElectionMsg) returns (VoteResponse);
+  rpc Heartbeat(NodeID) returns (Status);
+}
+
+message DataEntry { string key = 1; string value = 2; }
+message Key { string key = 1; }
+message Status { bool success = 1; string message = 2; }
+message ElectionMsg { int32 candidate_id = 1; }
+message VoteResponse { bool ok = 1; }
+message NodeID { int32 id = 1; }
