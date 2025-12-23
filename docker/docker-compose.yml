@@ -1,0 +1,40 @@
+services:
+  node1:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    environment:
+      - NODE_ID=1
+      - PEERS=node2:50052,node3:50053
+    ports:
+      - "50051:50051"
+    networks:
+      - sd-network
+
+  node2:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    environment:
+      - NODE_ID=2
+      - PEERS=node1:50051,node3:50053
+    ports:
+      - "50052:50052"
+    networks:
+      - sd-network
+
+  node3:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    environment:
+      - NODE_ID=3
+      - PEERS=node1:50051,node2:50052
+    ports:
+      - "50053:50053"
+    networks:
+      - sd-network
+
+networks:
+  sd-network:
+    driver: bridge
